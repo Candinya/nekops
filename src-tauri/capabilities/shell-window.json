@@ -18,12 +18,7 @@
           "cmd": "ssh",
           "args": true,
           "sidecar": false
-        }
-      ]
-    },
-    {
-      "identifier": "shell:allow-spawn",
-      "allow": [
+        },
         {
           "name": "embedded/bin/pipessh",
           "args": true,
