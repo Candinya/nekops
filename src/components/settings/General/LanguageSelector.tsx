@@ -19,13 +19,14 @@ const LanguageSelector = () => {
         if (value !== null) {
           i18n
             .changeLanguage(value)
-            .then(() => {
+            .then((nt) => {
+              // nt = new t (it doesn't include prefix)
               notifications.show({
                 color: "green",
-                title: t("languageChangeSuccess"),
+                title: nt("settings.languageChangeSuccess"),
                 message: (
                   <>
-                    {t("languageChangeSuccess_messageBefore")}{" "}
+                    {nt("settings.languageChangeSuccess_messageBefore")}{" "}
                     <Code>{option!.label}</Code>
                   </>
                 ),
