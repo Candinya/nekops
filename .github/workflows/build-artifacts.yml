@@ -122,8 +122,8 @@ jobs:
           name: ${{ matrix.identifier }}
           path: |
             src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/Nekops_${{ needs.prepare.outputs.tag }}_aarch64.dmg
-            src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Nekops_${{ needs.prepare.outputs.tag }}.app.tar.gz
-            src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Nekops_${{ needs.prepare.outputs.tag }}.app.tar.gz.sig
+            src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Nekops.app.tar.gz
+            src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Nekops.app.tar.gz.sig
 
       - name: Upload artifacts (Linux)
         if: matrix.identifier == 'linux'
@@ -195,7 +195,7 @@ jobs:
                 "url": "https://github.com/Candinya/nekops/releases/download/${VERSION}/Nekops-windows-x64.msi"
               },
               "darwin-aarch64": {
-                "signature": "$(cat artifacts/macos-aarch64/macos/Nekops_${{ needs.prepare.outputs.tag }}.app.tar.gz.sig)",
+                "signature": "$(cat artifacts/macos-aarch64/macos/Nekops.app.tar.gz.sig)",
                 "url": "https://github.com/Candinya/nekops/releases/download/${VERSION}/Nekops-macos-aarch64.tar.gz"
               },
               "linux-x86_64": {
@@ -217,7 +217,7 @@ jobs:
           mv "artifacts/windows/msi/Nekops_${{ needs.prepare.outputs.tag }}_x64_en-US.msi"      "artifacts/windows/Nekops-windows-x64.msi"
           mv "artifacts/windows/nsis/Nekops_${{ needs.prepare.outputs.tag }}_x64-setup.exe"     "artifacts/windows/Nekops-windows-x64.exe"
           mv "artifacts/macos-aarch64/dmg/Nekops_${{ needs.prepare.outputs.tag }}_aarch64.dmg"  "artifacts/macos-aarch64/Nekops-macos-aarch64.dmg"
-          mv "artifacts/macos-aarch64/macos/Nekops_${{ needs.prepare.outputs.tag }}.app.tar.gz" "artifacts/macos-aarch64/Nekops-macos-aarch64.tar.gz"
+          mv "artifacts/macos-aarch64/macos/Nekops.app.tar.gz"                                  "artifacts/macos-aarch64/Nekops-macos-aarch64.tar.gz"
           mv "artifacts/linux/appimage/Nekops_${{ needs.prepare.outputs.tag }}_amd64.AppImage"  "artifacts/linux/Nekops-linux-x64.AppImage"
           mv "artifacts/linux/deb/Nekops_${{ needs.prepare.outputs.tag }}_amd64.deb"            "artifacts/linux/Nekops-linux-x64.deb"
           mv "artifacts/linux/rpm/Nekops-${{ needs.prepare.outputs.tag }}-1.x86_64.rpm"         "artifacts/linux/Nekops-linux-x64.rpm"
