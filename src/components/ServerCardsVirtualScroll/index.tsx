@@ -20,6 +20,7 @@ const ServerCardsVirtualScroll = ({
     count: servers.length,
     getScrollElement: () => virtualScrollParentRef.current,
     estimateSize: () => 12 * 16,
+    overscan: 2,
   });
 
   const items = rowVirtualizer.getVirtualItems();
