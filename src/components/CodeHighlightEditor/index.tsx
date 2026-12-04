@@ -1,4 +1,4 @@
-import Editor from "react-simple-code-editor";
+import Editor from "./Editor";
 import { highlight, languages } from "prismjs";
 import "prismjs/components/prism-bash";
 import "prismjs/themes/prism-tomorrow.css";
