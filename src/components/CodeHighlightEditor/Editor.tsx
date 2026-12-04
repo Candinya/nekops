@@ -61,14 +61,6 @@ type History = {
   offset: number;
 };
 
-const KEYCODE_Y = 89;
-const KEYCODE_Z = 90;
-const KEYCODE_M = 77;
-const KEYCODE_PARENS = 57;
-const KEYCODE_BRACKETS = 219;
-const KEYCODE_QUOTE = 222;
-const KEYCODE_BACK_QUOTE = 192;
-
 const HISTORY_LIMIT = 100;
 const HISTORY_TIME_GAP = 3000;
 
@@ -440,29 +432,30 @@ const Editor = forwardRef(function Editor(
         }
       }
     } else if (
-      e.keyCode === KEYCODE_PARENS ||
-      e.keyCode === KEYCODE_BRACKETS ||
-      e.keyCode === KEYCODE_QUOTE ||
-      e.keyCode === KEYCODE_BACK_QUOTE
+      e.key === "(" ||
+      e.key === "[" ||
+      e.key === "{" ||
+      e.key === '"' ||
+      e.key === "'" ||
+      e.key === "`"
     ) {
       let chars;
 
-      if (e.keyCode === KEYCODE_PARENS && e.shiftKey) {
-        chars = ["(", ")"];
-      } else if (e.keyCode === KEYCODE_BRACKETS) {
-        if (e.shiftKey) {
-          chars = ["{", "}"];
-        } else {
+      switch (e.key) {
+        case "(":
+          chars = ["(", ")"];
+          break;
+        case "[":
           chars = ["[", "]"];
-        }
-      } else if (e.keyCode === KEYCODE_QUOTE) {
-        if (e.shiftKey) {
-          chars = ['"', '"'];
-        } else {
-          chars = ["'", "'"];
-        }
-      } else if (e.keyCode === KEYCODE_BACK_QUOTE && !e.shiftKey) {
-        chars = ["`", "`"];
+          break;
+        case "{":
+          chars = ["{", "}"];
+          break;
+        case '"':
+        case "'":
+        case "`":
+          chars = [e.key, e.key];
+          break;
       }
 
       // If text is selected, wrap them in the characters
@@ -484,9 +477,9 @@ const Editor = forwardRef(function Editor(
     } else if (
       (isMacLike
         ? // Trigger undo with ⌘+Z on Mac
-          e.metaKey && e.keyCode === KEYCODE_Z
+          e.metaKey && e.key === "z"
         : // Trigger undo with Ctrl+Z on other platforms
-          e.ctrlKey && e.keyCode === KEYCODE_Z) &&
+          e.ctrlKey && e.key === "z") &&
       !e.shiftKey &&
       !e.altKey
     ) {
@@ -496,22 +489,18 @@ const Editor = forwardRef(function Editor(
     } else if (
       (isMacLike
         ? // Trigger redo with ⌘+Shift+Z on Mac
-          e.metaKey && e.keyCode === KEYCODE_Z && e.shiftKey
+          e.metaKey && e.key === "z" && e.shiftKey
         : isWindows
           ? // Trigger redo with Ctrl+Y on Windows
-            e.ctrlKey && e.keyCode === KEYCODE_Y
+            e.ctrlKey && e.key === "y"
           : // Trigger redo with Ctrl+Shift+Z on other platforms
-            e.ctrlKey && e.keyCode === KEYCODE_Z && e.shiftKey) &&
+            e.ctrlKey && e.key === "z" && e.shiftKey) &&
       !e.altKey
     ) {
       e.preventDefault();
 
       redoEdit();
-    } else if (
-      e.keyCode === KEYCODE_M &&
-      e.ctrlKey &&
-      (isMacLike ? e.shiftKey : true)
-    ) {
+    } else if (e.key === "m" && e.ctrlKey && (isMacLike ? e.shiftKey : true)) {
       e.preventDefault();
 
       // Toggle capturing tab key so users can focus away
