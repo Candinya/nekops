@@ -20,6 +20,7 @@ interface SSHContextMenuProps {
     y: number;
   };
 
+  isShowingJumpServers: boolean;
   jumpServers: Server[];
 
   onClickCopy: () => void;
@@ -31,6 +32,7 @@ const SSHContextMenu = ({
   setIsOpen,
   pos,
 
+  isShowingJumpServers,
   jumpServers,
 
   onClickCopy,
@@ -85,27 +87,25 @@ const SSHContextMenu = ({
           </Menu.Sub.Dropdown>
         </Menu.Sub>
 
-        <Menu.Sub>
-          <Menu.Sub.Target>
-            <Menu.Sub.Item
-              leftSection={<IconArrowBounce style={menuIconStyle} />}
-            >
-              {t("contextMenuConnectWithJumpServer")}
-            </Menu.Sub.Item>
-          </Menu.Sub.Target>
+        {isShowingJumpServers && (
+          <Menu.Sub>
+            <Menu.Sub.Target>
+              <Menu.Sub.Item
+                leftSection={<IconArrowBounce style={menuIconStyle} />}
+              >
+                {t("contextMenuConnectWithJumpServer")}
+              </Menu.Sub.Item>
+            </Menu.Sub.Target>
 
-          <Menu.Sub.Dropdown>
-            {jumpServers.length > 0 ? (
-              jumpServers.map((js) => (
+            <Menu.Sub.Dropdown>
+              {jumpServers.map((js) => (
                 <Menu.Item key={js.id} onClick={() => onClickJumpServer(js)}>
                   {js.name}
                 </Menu.Item>
-              ))
-            ) : (
-              <Menu.Item disabled>{t("contextMenuNoJumpServer")}</Menu.Item>
-            )}
-          </Menu.Sub.Dropdown>
-        </Menu.Sub>
+              ))}
+            </Menu.Sub.Dropdown>
+          </Menu.Sub>
+        )}
       </Menu.Dropdown>
     </Menu>
   );

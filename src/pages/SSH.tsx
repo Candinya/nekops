@@ -155,6 +155,10 @@ const SSHPage = () => {
         isOpen={isSSHContextMenuOpen}
         setIsOpen={setIsSSHContextMenuOpen}
         pos={sshContextMenuPos}
+        isShowingJumpServers={
+          settings.default_ssh_client === "embedded" && // ssh url doesn't support jump server
+          jumpServers.length > 0
+        }
         jumpServers={jumpServers}
         onClickCopy={() => {
           if (currentSelectedServer.current) {
