@@ -22,7 +22,7 @@ import {
   IconShare,
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
-import { open } from "@tauri-apps/plugin-shell";
+import { openUrl } from "@tauri-apps/plugin-opener";
 
 import { actionIconStyle } from "@/common/actionStyles.ts";
 
@@ -77,7 +77,7 @@ const AboutModal = ({ isOpen, close, checkUpdate }: AboutModalProps) => {
                   variant="filled"
                   size="sm"
                   color="cyan"
-                  onClick={() => open("https://nekops.app")}
+                  onClick={() => openUrl("https://nekops.app")}
                 >
                   <IconHome style={actionIconStyle} />
                 </ActionIcon>
@@ -87,7 +87,7 @@ const AboutModal = ({ isOpen, close, checkUpdate }: AboutModalProps) => {
                   variant="filled"
                   size="sm"
                   color="lime"
-                  onClick={() => open("https://github.com/Candinya/nekops")}
+                  onClick={() => openUrl("https://github.com/Candinya/nekops")}
                 >
                   <IconCode style={actionIconStyle} />
                 </ActionIcon>
@@ -97,7 +97,7 @@ const AboutModal = ({ isOpen, close, checkUpdate }: AboutModalProps) => {
                   variant="filled"
                   size="sm"
                   color="yellow"
-                  onClick={() => open("https://docs.nekops.app")}
+                  onClick={() => openUrl("https://docs.nekops.app")}
                 >
                   <IconNotebook style={actionIconStyle} />
                 </ActionIcon>
@@ -107,7 +107,7 @@ const AboutModal = ({ isOpen, close, checkUpdate }: AboutModalProps) => {
                   variant="filled"
                   size="sm"
                   color="orange"
-                  onClick={() => open("https://community.nekops.app")}
+                  onClick={() => openUrl("https://community.nekops.app")}
                 >
                   <IconShare style={actionIconStyle} />
                 </ActionIcon>

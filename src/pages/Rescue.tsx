@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 import { useState } from "react";
 import { useDisclosure } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
-import { open } from "@tauri-apps/plugin-shell";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { IconLock } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
@@ -48,7 +48,7 @@ const RescuePage = () => {
     switch (server.access.emergency.method) {
       case "IPMI":
         try {
-          await open(server.access.emergency.address);
+          await openUrl(server.access.emergency.address);
         } catch (e: any) {
           notifications.show({
             color: "red",
