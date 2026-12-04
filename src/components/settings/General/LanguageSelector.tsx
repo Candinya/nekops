@@ -26,7 +26,7 @@ const LanguageSelector = () => {
                 message: (
                   <>
                     {t("languageChangeSuccess_messageBefore")}{" "}
-                    <Code>{option.label}</Code>
+                    <Code>{option!.label}</Code>
                   </>
                 ),
               });
