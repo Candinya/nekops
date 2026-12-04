@@ -11,7 +11,6 @@ import type {
 } from "@/types/shell.ts";
 import { startDummy } from "@/shell/startDummy.ts";
 import { startEmbeddedSSH } from "@/shell/startEmbeddedSSH.tsx";
-import { startSystemSSH } from "@/shell/startSystemSSH.ts";
 import type { TerminalInstance } from "@/shell/TerminalContext.tsx";
 
 import { fallbackActive } from "./stateHandlers.ts";
@@ -120,37 +119,18 @@ export const newShell = (
       );
     } else {
       // Start normal server
-      switch (server.clientOptions.type) {
-        case "embedded":
-          startEmbeddedSSH(
-            server.nonce,
-            terminal,
-            () => stateUpdateOnNewMessage(server.nonce),
-            (state) => setShellState(server.nonce, state),
-            shellSetTerminateFunc,
-            server.clientOptions,
-            server.access,
-            server.name,
-            server.color,
-            server.jumpServer,
-          );
-          break;
-        case "system":
-          startSystemSSH(
-            server.nonce,
-            terminal,
-            () => stateUpdateOnNewMessage(server.nonce),
-            (state) => setShellState(server.nonce, state),
-            shellSetTerminateFunc,
-            server.clientOptions,
-            server.access,
-            server.jumpServer,
-          );
-          break;
-        default:
-          console.warn("Unsupported client", server.clientOptions.type);
-          break;
-      }
+      startEmbeddedSSH(
+        server.nonce,
+        terminal,
+        () => stateUpdateOnNewMessage(server.nonce),
+        (state) => setShellState(server.nonce, state),
+        shellSetTerminateFunc,
+        server.clientOptions,
+        server.access,
+        server.name,
+        server.color,
+        server.jumpServer,
+      );
     }
   }
 

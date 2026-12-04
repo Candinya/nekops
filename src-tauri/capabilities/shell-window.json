@@ -14,12 +14,6 @@
       "identifier": "shell:allow-spawn",
       "allow": [
         {
-          "name": "system-ssh",
-          "cmd": "ssh",
-          "args": true,
-          "sidecar": false
-        },
-        {
           "name": "embedded/bin/pipessh",
           "args": true,
           "sidecar": true

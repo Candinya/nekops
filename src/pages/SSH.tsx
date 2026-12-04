@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { path } from "@tauri-apps/api";
 import { useTranslation } from "react-i18next";
 import { useDisclosure } from "@mantine/hooks";
+import { openUrl } from "@tauri-apps/plugin-opener";
 
 import type { RootState } from "@/store.ts";
 import SearchBar from "@/components/SearchBar.tsx";
@@ -17,7 +18,7 @@ import type { Server } from "@/types/server.ts";
 import { actionIconStyle } from "@/common/actionStyles.ts";
 import { IconRocket } from "@tabler/icons-react";
 import SSHTempLaunchModal from "@/components/shell/SSHTempLaunchModal.tsx";
-import { ShellClientType } from "@/types/shell.ts";
+import type { ShellClientType } from "@/types/shell.ts";
 
 const SSHPage = () => {
   const { t } = useTranslation("main", { keyPrefix: "ssh" });
@@ -43,19 +44,39 @@ const SSHPage = () => {
     jumpServer?: Server,
     clientType?: ShellClientType,
   ) => {
-    startSSHSession(
-      {
-        type: clientType || settings.default_ssh_client,
-        workspaceKnownHostsFile: await path.join(
-          settings.current_workspace.data_dir,
-          "known_hosts",
-        ),
-        sshPrivateKey: settings.current_workspace.ssh_private_key,
-        settings: settings.customize.shell,
-      },
-      server,
-      jumpServer,
-    );
+    const sshClientType = clientType || settings.default_ssh_client;
+    switch (sshClientType) {
+      case "embedded":
+        startSSHSession(
+          {
+            type: "embedded",
+            workspaceKnownHostsFile: await path.join(
+              settings.current_workspace.data_dir,
+              "known_hosts",
+            ),
+            sshPrivateKey: settings.current_workspace.ssh_private_key,
+            settings: settings.customize.shell,
+          },
+          server,
+          jumpServer,
+        );
+        break;
+      case "system":
+        let serverAddress = server.access.regular.address;
+        if (serverAddress.includes(":")) {
+          // IPv6
+          serverAddress = `[${serverAddress}]`;
+        }
+        let sshUrl = `ssh://${server.access.regular.user}@${serverAddress}`;
+        if (server.access.regular.port !== 22) {
+          sshUrl += `:${server.access.regular.port}`;
+        }
+        openUrl(sshUrl);
+        break;
+      default:
+        console.warn("Unsupported client", sshClientType);
+        break;
+    }
   };
 
   const clickServerCard = (server: Server, jumpServer?: Server) => {
