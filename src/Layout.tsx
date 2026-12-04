@@ -2,6 +2,8 @@ import "@mantine/core/styles.css";
 import "@mantine/notifications/styles.css";
 import "@mantine/dates/styles.css";
 
+import "@/common/prevent-overscroll.css";
+
 import { createTheme, MantineProvider } from "@mantine/core";
 import { HashRouter } from "react-router-dom";
 import { Notifications } from "@mantine/notifications";
