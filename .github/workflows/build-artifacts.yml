@@ -23,7 +23,7 @@ jobs:
       tag: ${{ steps.ver.outputs.tag }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           sparse-checkout: |
             src-tauri/tauri.conf.json
@@ -53,17 +53,17 @@ jobs:
     runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: "recursive"
 
       - name: Setup node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: lts/*
 
       - name: Setup go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: "^1.24.1"
 
@@ -82,7 +82,7 @@ jobs:
         # You can remove the one that doesn't apply to your app to speed up the workflow a bit.
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 10
           run_install: false
@@ -96,7 +96,7 @@ jobs:
       # If tagName and releaseId are omitted tauri-action will only build the app and won't try to upload any assets.
       - name: Build
         id: build
-        uses: tauri-apps/tauri-action@v0
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -106,7 +106,7 @@ jobs:
 
       - name: Upload artifacts (Windows)
         if: matrix.identifier == 'windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.identifier }}
           path: |
@@ -117,17 +117,17 @@ jobs:
 
       - name: Upload artifacts (macOS ARM)
         if: matrix.identifier == 'macos-aarch64'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.identifier }}
           path: |
             src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/Nekops_${{ needs.prepare.outputs.tag }}_aarch64.dmg
-            src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Nekops.app.tar.gz
-            src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Nekops.app.tar.gz.sig
+            src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Nekops_${{ needs.prepare.outputs.tag }}.app.tar.gz
+            src-tauri/target/aarch64-apple-darwin/release/bundle/macos/Nekops_${{ needs.prepare.outputs.tag }}.app.tar.gz.sig
 
       - name: Upload artifacts (Linux)
         if: matrix.identifier == 'linux'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.identifier }}
           path: |
@@ -146,7 +146,7 @@ jobs:
     if: github.event_name != 'pull_request'
     steps:
       - name: Checkout changelog file
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: "nekops-app/docs"
           sparse-checkout: |
@@ -175,7 +175,7 @@ jobs:
           sed -e :a -e '/./,$!d;/^\n*$/{$d;N;};/\n$/ba' > changelog-current.md
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: artifacts
 
@@ -195,7 +195,7 @@ jobs:
                 "url": "https://github.com/Candinya/nekops/releases/download/${VERSION}/Nekops-windows-x64.msi"
               },
               "darwin-aarch64": {
-                "signature": "$(cat artifacts/macos-aarch64/macos/Nekops.app.tar.gz.sig)",
+                "signature": "$(cat artifacts/macos-aarch64/macos/Nekops_${{ needs.prepare.outputs.tag }}.app.tar.gz.sig)",
                 "url": "https://github.com/Candinya/nekops/releases/download/${VERSION}/Nekops-macos-aarch64.tar.gz"
               },
               "linux-x86_64": {
@@ -207,23 +207,23 @@ jobs:
           EOF
 
       - name: Upload update manifest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release
           path: artifacts/release.json
 
       - name: Rename artifacts
         run: |
-          mv "artifacts/windows/msi/Nekops_${{ needs.prepare.outputs.tag }}_x64_en-US.msi"     "artifacts/windows/Nekops-windows-x64.msi"
-          mv "artifacts/windows/nsis/Nekops_${{ needs.prepare.outputs.tag }}_x64-setup.exe"    "artifacts/windows/Nekops-windows-x64.exe"
-          mv "artifacts/macos-aarch64/dmg/Nekops_${{ needs.prepare.outputs.tag }}_aarch64.dmg" "artifacts/macos-aarch64/Nekops-macos-aarch64.dmg"
-          mv "artifacts/macos-aarch64/macos/Nekops.app.tar.gz"                                 "artifacts/macos-aarch64/Nekops-macos-aarch64.tar.gz"
-          mv "artifacts/linux/appimage/Nekops_${{ needs.prepare.outputs.tag }}_amd64.AppImage" "artifacts/linux/Nekops-linux-x64.AppImage"
-          mv "artifacts/linux/deb/Nekops_${{ needs.prepare.outputs.tag }}_amd64.deb"           "artifacts/linux/Nekops-linux-x64.deb"
-          mv "artifacts/linux/rpm/Nekops-${{ needs.prepare.outputs.tag }}-1.x86_64.rpm"        "artifacts/linux/Nekops-linux-x64.rpm"
+          mv "artifacts/windows/msi/Nekops_${{ needs.prepare.outputs.tag }}_x64_en-US.msi"      "artifacts/windows/Nekops-windows-x64.msi"
+          mv "artifacts/windows/nsis/Nekops_${{ needs.prepare.outputs.tag }}_x64-setup.exe"     "artifacts/windows/Nekops-windows-x64.exe"
+          mv "artifacts/macos-aarch64/dmg/Nekops_${{ needs.prepare.outputs.tag }}_aarch64.dmg"  "artifacts/macos-aarch64/Nekops-macos-aarch64.dmg"
+          mv "artifacts/macos-aarch64/macos/Nekops_${{ needs.prepare.outputs.tag }}.app.tar.gz" "artifacts/macos-aarch64/Nekops-macos-aarch64.tar.gz"
+          mv "artifacts/linux/appimage/Nekops_${{ needs.prepare.outputs.tag }}_amd64.AppImage"  "artifacts/linux/Nekops-linux-x64.AppImage"
+          mv "artifacts/linux/deb/Nekops_${{ needs.prepare.outputs.tag }}_amd64.deb"            "artifacts/linux/Nekops-linux-x64.deb"
+          mv "artifacts/linux/rpm/Nekops-${{ needs.prepare.outputs.tag }}-1.x86_64.rpm"         "artifacts/linux/Nekops-linux-x64.rpm"
 
       - name: Generate artifact attestation
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         if: github.ref_type == 'tag'
         with:
           subject-path: |
@@ -236,14 +236,11 @@ jobs:
             artifacts/linux/Nekops-linux-x64.rpm
             artifacts/release.json
 
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
+      - name: Prepare Release (upload files)
+        uses: softprops/action-gh-release@v3
         if: github.ref_type == 'tag'
         with:
-          name: "Nekops ${{ github.ref_name }}"
-          body_path: changelog-current.md
-          generate_release_notes: true
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          draft: true
           files: |
             artifacts/windows/Nekops-windows-x64.msi
             artifacts/windows/Nekops-windows-x64.exe
@@ -253,3 +250,12 @@ jobs:
             artifacts/linux/Nekops-linux-x64.deb
             artifacts/linux/Nekops-linux-x64.rpm
             artifacts/release.json
+
+      - name: Finalize Release
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          name: "Nekops ${{ github.ref_name }}"
+          body_path: changelog-current.md
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
