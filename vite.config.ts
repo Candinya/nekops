@@ -11,7 +11,7 @@ export default defineConfig(async () => ({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": resolve(__dirname, "src"),
+      "@": resolve(import.meta.dirname, "src"),
     },
   },
 
@@ -33,10 +33,10 @@ export default defineConfig(async () => ({
       : undefined,
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       input: {
-        main: resolve(__dirname, "index.html"),
-        shell: resolve(__dirname, "shell.html"),
+        main: resolve(import.meta.dirname, "index.html"),
+        shell: resolve(import.meta.dirname, "shell.html"),
       },
     },
   },
