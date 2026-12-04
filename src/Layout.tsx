@@ -17,6 +17,7 @@ const Layout = () => {
     Object.assign(
       {
         /** Put your mantine theme override here */
+        defaultRadius: "sm",
       },
       customize.font_family.common
         ? {
