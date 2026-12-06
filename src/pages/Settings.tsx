@@ -1,5 +1,5 @@
 import { useForm } from "@mantine/form";
-import { Button, ButtonGroup, Flex, ScrollArea } from "@mantine/core";
+import { Box, Button, ButtonGroup, Flex, ScrollArea } from "@mantine/core";
 import { useDispatch, useSelector } from "react-redux";
 import { useDisclosure } from "@mantine/hooks";
 import { useTranslation } from "react-i18next";
@@ -28,6 +28,7 @@ import WorkspaceGroup from "@/components/settings/Workspace";
 import GeneralGroup from "@/components/settings/General";
 import CurrentWorkspaceGroup from "@/components/settings/CurrentWorkspace";
 import CustomizeGroup from "@/components/settings/Customize";
+import SaveButton from "@/components/settings/SaveButton";
 
 const passwordUnchanged = "(keep-unchanged)";
 
@@ -160,11 +161,7 @@ const SettingsPage = () => {
             />
           </Flex>
 
-          <ButtonGroup mt="lg">
-            <Button type="submit" disabled={!form.isDirty()}>
-              {t("buttonSave")}
-            </Button>
-          </ButtonGroup>
+          <SaveButton isEnabled={form.isDirty()} />
         </form>
       </ScrollArea>
 
