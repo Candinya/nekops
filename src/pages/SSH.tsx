@@ -156,8 +156,12 @@ const SSHPage = () => {
         setIsOpen={setIsSSHContextMenuOpen}
         pos={sshContextMenuPos}
         isShowingJumpServers={
-          settings.default_ssh_client === "embedded" && // ssh url doesn't support jump server
-          jumpServers.length > 0
+          // prettier-ignore
+          (
+            settings.default_ssh_action === "copy" || // copy connect command supports jump server
+            settings.default_ssh_client === "embedded" // embedded client supports jump server
+            // "system": ssh url doesn't support jump server, so skip showing
+          ) && jumpServers.length > 0 // have something to show
         }
         jumpServers={jumpServers}
         onClickCopy={() => {
