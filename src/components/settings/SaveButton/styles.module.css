@@ -1,0 +1,12 @@
+.wrapper {
+  position: sticky;
+  bottom: -100%;
+  /*transform: translateY(-100%);*/
+  transition: all 0.3s ease-in-out;
+  z-index: 1;
+
+  &.active {
+    bottom: 0;
+    /*transform: translateY(0);*/
+  }
+}
