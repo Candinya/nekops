@@ -1,5 +1,5 @@
 import { useForm } from "@mantine/form";
-import { Box, Button, ButtonGroup, Flex, ScrollArea } from "@mantine/core";
+import { Flex, ScrollArea } from "@mantine/core";
 import { useDispatch, useSelector } from "react-redux";
 import { useDisclosure } from "@mantine/hooks";
 import { useTranslation } from "react-i18next";
