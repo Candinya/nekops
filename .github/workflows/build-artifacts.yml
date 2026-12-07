@@ -40,17 +40,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - platform: "macos-latest" # for Arm based macs (M1 and above).
+          - identifier: "macos-aarch64" # for Arm based Macs (M1 and above).
+            image: "macos-latest"
             args: "--target aarch64-apple-darwin"
-            identifier: "macos-aarch64"
-          - platform: "ubuntu-22.04" # for Tauri v1 you could replace this with ubuntu-20.04.
+          - identifier: "linux"
+            image: "ubuntu-22.04"
             args: ""
-            identifier: "linux"
-          - platform: "windows-latest"
+          - identifier: "windows"
+            image: "windows-latest"
             args: ""
-            identifier: "windows"
 
-    runs-on: ${{ matrix.platform }}
+    runs-on: ${{ matrix.image }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -70,16 +70,14 @@ jobs:
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
         with:
-          # Those targets are only used on macos runners so it's in an `if` to slightly speed up windows and linux builds.
+          # Those targets are only used on macOS runners so it's in an `if` to slightly speed up Windows and Linux builds.
           targets: ${{ matrix.identifier == 'macos-aarch64' && 'aarch64-apple-darwin' || '' }}
 
       - name: Install dependencies (ubuntu only)
-        if: matrix.identifier == 'linux' # This must match the platform value defined above.
+        if: matrix.identifier == 'linux'
         run: |
           sudo apt update
           sudo apt install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-        # webkitgtk 4.0 is for Tauri v1 - webkitgtk 4.1 is for Tauri v2.
-        # You can remove the one that doesn't apply to your app to speed up the workflow a bit.
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
