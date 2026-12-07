@@ -98,11 +98,15 @@ const SSHContextMenu = ({
             </Menu.Sub.Target>
 
             <Menu.Sub.Dropdown>
-              {jumpServers.map((js) => (
-                <Menu.Item key={js.id} onClick={() => onClickJumpServer(js)}>
-                  {js.name}
-                </Menu.Item>
-              ))}
+              {jumpServers.length > 0 ? (
+                jumpServers.map((js) => (
+                  <Menu.Item key={js.id} onClick={() => onClickJumpServer(js)}>
+                    {js.name}
+                  </Menu.Item>
+                ))
+              ) : (
+                <Menu.Item disabled>{t("contextMenuNoJumpServer")}</Menu.Item>
+              )}
             </Menu.Sub.Dropdown>
           </Menu.Sub>
         )}

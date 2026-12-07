@@ -96,6 +96,9 @@ const SSHPage = () => {
   const [isSSHContextMenuOpen, setIsSSHContextMenuOpen] = useState(false);
 
   const currentSelectedServer = useRef<Server | null>(null);
+  const [currentAvailableJumpServers, setCurrentAvailableJumpServers] =
+    useState<Server[]>([]);
+
   const rightClickServerCard = (
     ev: MouseEvent<HTMLDivElement>,
     server: Server,
@@ -105,6 +108,9 @@ const SSHPage = () => {
       x: ev.clientX,
       y: ev.clientY,
     });
+    setCurrentAvailableJumpServers(
+      jumpServers.filter((js) => js.id !== server.id),
+    );
     setIsSSHContextMenuOpen(true);
   };
 
@@ -150,14 +156,10 @@ const SSHPage = () => {
         setIsOpen={setIsSSHContextMenuOpen}
         pos={sshContextMenuPos}
         isShowingJumpServers={
-          // prettier-ignore
-          (
-            settings.default_ssh_action === "copy" || // copy connect command supports jump server
-            settings.default_ssh_client === "embedded" // embedded client supports jump server
-            // "system": ssh url doesn't support jump server, so skip showing
-          ) && jumpServers.length > 0 // have something to show
+          settings.default_ssh_action === "copy" || // copy SSH command supports jump server
+          settings.default_ssh_client === "embedded" // embedded client supports jump server, system (ssh url) doesn't
         }
-        jumpServers={jumpServers}
+        jumpServers={currentAvailableJumpServers}
         onClickCopy={() => {
           if (currentSelectedServer.current) {
             copySSHCommand(currentSelectedServer.current);
