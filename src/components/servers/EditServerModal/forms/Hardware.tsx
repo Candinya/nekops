@@ -15,6 +15,8 @@ import {
 } from "@mantine/core";
 import { IconPlus, IconX } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
+import { useMemo } from "react";
 
 import type { InputFormProps } from "../inputFormProps.ts";
 import { Disk } from "@/types/server.ts";
@@ -22,9 +24,7 @@ import HDDIcon from "@/assets/icons/hdd.svg";
 import SSDIcon from "@/assets/icons/ssd.svg";
 import DeleteItemButton from "@/components/DeleteItemButton.tsx";
 import { i18nDefaultDisk } from "@/components/servers/EditServerModal/helpers.ts";
-import { useSelector } from "react-redux";
 import type { RootState } from "@/store.ts";
-import { useMemo } from "react";
 
 interface DiskItemProps extends InputFormProps {
   disk: Disk;

@@ -2,6 +2,7 @@ import { Child, Command } from "@tauri-apps/plugin-shell";
 import type { Terminal } from "xterm";
 import { listen } from "@tauri-apps/api/event";
 import { notifications } from "@mantine/notifications";
+import { Code } from "@mantine/core";
 
 import type { AccessRegular } from "@/types/server.ts";
 import type { TabState } from "@/types/tabState.ts";
@@ -12,7 +13,7 @@ import type {
 import { hostKeyEventHandler } from "./hostKeyEventHandler.tsx";
 import { EventNameShellSendCommandByNonce } from "@/events/name.ts";
 import i18next from "@/i18n/loaders/shell.ts";
-import { Code } from "@mantine/core";
+import { buildSSHParams } from "@/utils/buildSSHParams.ts";
 
 export const startEmbeddedSSH = (
   nonce: string,
@@ -31,7 +32,7 @@ export const startEmbeddedSSH = (
     isTerminated = true;
   });
 
-  const sshArgs = [];
+  const sshArgs: string[] = [];
   if (client.workspaceKnownHostsFile) {
     sshArgs.push("-o", `UserKnownHostsFile=${client.workspaceKnownHostsFile}`);
   }
@@ -39,18 +40,7 @@ export const startEmbeddedSSH = (
     // sshArgs.push("-o", "IdentitiesOnly=yes");
     sshArgs.push("-i", client.sshPrivateKey);
   }
-  if (jumpServer) {
-    sshArgs.push(
-      "-J",
-      `${jumpServer.user || "root"}@${jumpServer.address}` +
-        (jumpServer.port !== 22 ? `:${jumpServer.port}` : ""),
-    );
-  }
-  if (server.port !== 22) {
-    // Is not default SSH port
-    sshArgs.push("-p", server.port.toString());
-  }
-  sshArgs.push(`${server.user || "root"}@${server.address}`);
+  sshArgs.push(...buildSSHParams(server, jumpServer));
 
   // console.log("Args", sshArgs.join(" "));
   let isSSHStart = false;

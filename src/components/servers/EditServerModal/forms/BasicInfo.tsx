@@ -1,4 +1,3 @@
-import type { InputFormProps } from "../inputFormProps.ts";
 import {
   ColorInput,
   Fieldset,
@@ -10,8 +9,10 @@ import {
 } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
-import type { RootState } from "@/store.ts";
 import { useMemo } from "react";
+
+import type { InputFormProps } from "../inputFormProps.ts";
+import type { RootState } from "@/store.ts";
 
 interface BasicInfoFormProps extends InputFormProps {}
 const BasicInfoForm = ({ form }: BasicInfoFormProps) => {

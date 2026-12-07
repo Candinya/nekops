@@ -20,7 +20,6 @@ import "dayjs/locale/zh-cn.js";
 
 import type { InputFormProps } from "../inputFormProps.ts";
 import { StartSinceValueFormat } from "../constants.tsx";
-
 import type { RootState } from "@/store.ts";
 
 interface ProductFormProps extends InputFormProps {}

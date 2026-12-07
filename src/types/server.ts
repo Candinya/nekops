@@ -1,3 +1,5 @@
+import { DefaultSSHPort } from "@/common/constants.ts";
+
 export type BaseInfo = {
   id: string;
   name: string;
@@ -179,13 +181,13 @@ export const defaultServer: Server = {
   access: {
     regular: {
       address: "",
-      port: 22,
+      port: DefaultSSHPort,
       user: "",
       is_jump_server: false,
     },
     emergency: {
       root_password: "",
-      method: "VNC",
+      method: "Other",
       address: "",
       username: "",
       password: "",

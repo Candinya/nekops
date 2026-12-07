@@ -15,6 +15,7 @@ import { useEffect } from "react";
 import type { Server } from "@/types/server.ts";
 import { defaultServer } from "@/types/server.ts";
 import type { RootState } from "@/store.ts";
+import { DefaultSSHPort, DefaultSSHUser } from "@/common/constants.ts";
 
 type TempLaunchForm = {
   address: string;
@@ -42,7 +43,7 @@ const SSHTempLaunchModal = ({
     mode: "uncontrolled",
     initialValues: {
       address: "",
-      port: 22, // Default SSH port
+      port: DefaultSSHPort,
       user: "",
     },
   });
@@ -62,7 +63,7 @@ const SSHTempLaunchModal = ({
         regular: {
           address: values.address,
           port: values.port,
-          user: values.user || "root",
+          user: values.user || DefaultSSHUser,
           is_jump_server: false,
         },
         emergency: defaultServer.access.emergency,
@@ -106,7 +107,7 @@ const SSHTempLaunchModal = ({
 
         <Autocomplete
           label={t("tempLaunchUserLabel")}
-          placeholder="root"
+          placeholder={DefaultSSHUser}
           data={[
             ...new Set(servers.map((server) => server.access.regular.user)),
           ].filter((u) => Boolean(u))}

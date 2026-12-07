@@ -1,4 +1,3 @@
-import type { InputFormProps } from "../inputFormProps.ts";
 import {
   Autocomplete,
   Checkbox,
@@ -13,7 +12,10 @@ import {
 } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
+
+import type { InputFormProps } from "../inputFormProps.ts";
 import type { RootState } from "@/store.ts";
+import { DefaultSSHUser } from "@/common/constants.ts";
 
 interface AccessFormProps extends InputFormProps {
   isCreatingNew: boolean;
@@ -81,7 +83,7 @@ const AccessForm = ({ form, isCreatingNew }: AccessFormProps) => {
           />
           <Autocomplete
             label={t("accessUserLabel")}
-            placeholder="root"
+            placeholder={DefaultSSHUser}
             data={knownSSHUsers}
             style={{
               flexGrow: 1,

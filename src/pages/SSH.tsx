@@ -19,6 +19,8 @@ import { actionIconStyle } from "@/common/actionStyles.ts";
 import { IconRocket } from "@tabler/icons-react";
 import SSHTempLaunchModal from "@/components/shell/SSHTempLaunchModal.tsx";
 import type { ShellClientType } from "@/types/shell.ts";
+import { buildAddressWithPort } from "@/utils/buildAddressWithPort.ts";
+import { DefaultSSHUser } from "@/common/constants.ts";
 
 const SSHPage = () => {
   const { t } = useTranslation("main", { keyPrefix: "ssh" });
@@ -62,15 +64,7 @@ const SSHPage = () => {
         );
         break;
       case "system":
-        let serverAddress = server.access.regular.address;
-        if (serverAddress.includes(":")) {
-          // IPv6
-          serverAddress = `[${serverAddress}]`;
-        }
-        let sshUrl = `ssh://${server.access.regular.user}@${serverAddress}`;
-        if (server.access.regular.port !== 22) {
-          sshUrl += `:${server.access.regular.port}`;
-        }
+        const sshUrl = `ssh://${server.access.regular.user || DefaultSSHUser}@${buildAddressWithPort(server.access.regular.address, server.access.regular.port)}`;
         openUrl(sshUrl);
         break;
       default:
