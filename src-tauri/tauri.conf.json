@@ -1,6 +1,6 @@
 {
   "productName": "Nekops",
-  "version": "0.10.6",
+  "version": "0.10.7",
   "identifier": "com.candinya.nekops",
   "build": {
     "beforeDevCommand": "pnpm dev",
