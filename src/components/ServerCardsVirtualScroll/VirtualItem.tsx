@@ -13,7 +13,7 @@ interface VirtualItemProps {
 
 const VirtualItem = forwardRef<HTMLDivElement, VirtualItemProps>(
   ({ index, server, onClick, onContextMenu }, ref) => (
-    <Box ref={ref} mx="md" mb="md" data-index={index}>
+    <Box ref={ref} mx="md" pb="md" data-index={index}>
       <ServerCard
         server={server}
         onClick={() => onClick(server)}
