@@ -77,7 +77,7 @@ const AboutModal = ({ isOpen, close, checkUpdate }: AboutModalProps) => {
                   variant="filled"
                   size="sm"
                   color="cyan"
-                  onClick={() => openUrl("https://nekops.app")}
+                  onClick={() => openUrl("https://nekops.candymade.net")}
                 >
                   <IconHome style={actionIconStyle} />
                 </ActionIcon>
@@ -90,26 +90,6 @@ const AboutModal = ({ isOpen, close, checkUpdate }: AboutModalProps) => {
                   onClick={() => openUrl("https://github.com/Candinya/nekops")}
                 >
                   <IconCode style={actionIconStyle} />
-                </ActionIcon>
-              </Tooltip>
-              <Tooltip label={t("linkDocuments")} openDelay={500}>
-                <ActionIcon
-                  variant="filled"
-                  size="sm"
-                  color="yellow"
-                  onClick={() => openUrl("https://docs.nekops.app")}
-                >
-                  <IconNotebook style={actionIconStyle} />
-                </ActionIcon>
-              </Tooltip>
-              <Tooltip label={t("linkCommunity")} openDelay={500}>
-                <ActionIcon
-                  variant="filled"
-                  size="sm"
-                  color="orange"
-                  onClick={() => openUrl("https://community.nekops.app")}
-                >
-                  <IconShare style={actionIconStyle} />
                 </ActionIcon>
               </Tooltip>
             </ActionIconGroup>
