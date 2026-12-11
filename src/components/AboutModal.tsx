@@ -14,13 +14,7 @@ import {
 } from "@mantine/core";
 import { getVersion } from "@tauri-apps/api/app";
 import { useEffect, useState } from "react";
-import {
-  IconCode,
-  IconHeartFilled,
-  IconHome,
-  IconNotebook,
-  IconShare,
-} from "@tabler/icons-react";
+import { IconCode, IconHeartFilled, IconNotebook } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 
@@ -72,14 +66,14 @@ const AboutModal = ({ isOpen, close, checkUpdate }: AboutModalProps) => {
               </Badge>
             </Tooltip>
             <ActionIconGroup mt="sm">
-              <Tooltip label={t("linkHomepage")} openDelay={500}>
+              <Tooltip label={t("linkDocuments")} openDelay={500}>
                 <ActionIcon
                   variant="filled"
                   size="sm"
                   color="cyan"
                   onClick={() => openUrl("https://nekops.candymade.net")}
                 >
-                  <IconHome style={actionIconStyle} />
+                  <IconNotebook style={actionIconStyle} />
                 </ActionIcon>
               </Tooltip>
               <Tooltip label={t("linkSourceCode")} openDelay={500}>
