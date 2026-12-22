@@ -1,33 +1,34 @@
 import { AppShell } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import Router from "@/Router.tsx";
-import Header from "@/components/Header.tsx";
-import Nav from "@/components/Nav";
+import { notifications } from "@mantine/notifications";
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
+import { emit, listen } from "@tauri-apps/api/event";
+import { Window } from "@tauri-apps/api/window";
+import type { Update } from "@tauri-apps/plugin-updater";
+import { check } from "@tauri-apps/plugin-updater";
+
 import type { AppDispatch } from "@/store.ts";
 import { readSettings } from "@/slices/settingsSlice.ts";
 import { readServers } from "@/slices/serversSlice.ts";
 import { readSnippets } from "@/slices/snippetsSlice.ts";
 import { readEncryption } from "@/slices/encryptionSlice.ts";
-import AboutModal from "@/components/AboutModal.tsx";
-import { emit, listen } from "@tauri-apps/api/event";
-import {
-  EventNameWindowCloseMain,
-  EventNameWindowCloseShell,
-} from "@/events/name.ts";
-import TerminateAndExitModal from "@/components/TerminateAndExitModal.tsx";
-import { Window } from "@tauri-apps/api/window";
-import type { Update } from "@tauri-apps/plugin-updater";
-import { check } from "@tauri-apps/plugin-updater";
-import UpdateModal from "@/components/UpdateModal.tsx";
-import { notifications } from "@mantine/notifications";
 import {
   CheckFailedNotification,
   LatestVersionNotification,
   LoadingNotification,
 } from "@/notifications/update.tsx";
 import type { SettingsState } from "@/types/settings.ts";
+import {
+  EventNameWindowCloseMain,
+  EventNameWindowCloseShell,
+} from "@/events/name.ts";
+import Router from "@/Router.tsx";
+import Header from "@/components/Header.tsx";
+import Nav from "@/components/Nav";
+import AboutModal from "@/components/AboutModal.tsx";
+import TerminateAndExitModal from "@/components/TerminateAndExitModal.tsx";
+import UpdateModal from "@/components/UpdateModal.tsx";
 
 const App = () => {
   const [isAboutModalOpen, { open: openAboutModal, close: closeAboutModal }] =
