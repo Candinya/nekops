@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import { open } from "@tauri-apps/plugin-dialog";
 import { homeDir, join } from "@tauri-apps/api/path";
 
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle } from "@/common/styles.ts";
 import type { SettingsFormProps } from "@/components/settings/types.ts";
 
 interface CurrentWorkspaceGroupProps extends SettingsFormProps {

@@ -17,7 +17,7 @@ import {
 } from "@/slices/snippetsSlice.ts";
 import { searchSnippets } from "@/search/snippets.ts";
 import SearchBar from "@/components/SearchBar.tsx";
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle } from "@/common/styles.ts";
 import SnippetTable from "@/components/snippets/SnippetTable";
 import { notifications } from "@mantine/notifications";
 

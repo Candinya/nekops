@@ -1,10 +1,14 @@
 import { Draggable } from "@hello-pangea/dnd";
-import { ActionIcon, Flex, Group, rem, Table, Tooltip } from "@mantine/core";
+import { ActionIcon, Flex, Group, Table, Tooltip } from "@mantine/core";
 import { IconGripVertical, IconId, IconPencil } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
 import type { Server } from "@/types/server.ts";
-import { actionIconStyle, actionRowStyle } from "@/common/actionStyles.ts";
+import {
+  actionIconStyle,
+  actionRowStyle,
+  notificationIconStyle,
+} from "@/common/styles.ts";
 import DeleteItemButton from "@/components/DeleteItemButton.tsx";
 
 interface ServerTableRowProps {
@@ -34,10 +38,7 @@ const ServerTableRow = ({
               }}
               {...provided.dragHandleProps}
             >
-              <IconGripVertical
-                style={{ width: rem(18), height: rem(18) }}
-                stroke={1.5}
-              />
+              <IconGripVertical style={notificationIconStyle} stroke={1.5} />
             </Flex>
           </Table.Td>
           <Table.Td>{server.name}</Table.Td>

@@ -26,7 +26,7 @@ import {
 import ServerCardModal from "@/components/ServerCardModal.tsx";
 import { searchServers } from "@/search/servers.ts";
 import SearchBar from "@/components/SearchBar.tsx";
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle } from "@/common/styles.ts";
 import { encryptServer } from "@/slices/encryptionSlice.ts";
 import { notifications } from "@mantine/notifications";
 import ServerTable from "@/components/servers/ServerTable";

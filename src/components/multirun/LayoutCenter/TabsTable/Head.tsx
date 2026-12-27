@@ -1,5 +1,5 @@
 import { Checkbox, rem, Table } from "@mantine/core";
-import { actionRowStyle } from "@/common/actionStyles.ts";
+import { actionRowStyle } from "@/common/styles.ts";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 

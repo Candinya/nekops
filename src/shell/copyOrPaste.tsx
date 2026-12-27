@@ -2,10 +2,11 @@ import type { Terminal } from "xterm";
 import { readText, writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { notifications } from "@mantine/notifications";
 import { IconCheck } from "@tabler/icons-react";
-import { Code, rem, Text } from "@mantine/core";
+import { Code, Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
 
 import i18next from "@/i18n/loaders/shell.ts";
+import { notificationIconStyle } from "@/common/styles.ts";
 
 export const copyOrPaste = async (instance: Terminal) => {
   if (instance.hasSelection()) {
@@ -18,7 +19,7 @@ export const copyOrPaste = async (instance: Terminal) => {
       title: i18next.t("copyOrPaste.copySuccessTitle"),
       message: i18next.t("copyOrPaste.copySuccessMessage"),
       color: "green",
-      icon: <IconCheck style={{ width: rem(18), height: rem(18) }} />,
+      icon: <IconCheck style={notificationIconStyle} />,
       autoClose: 2_000,
     });
   } else {

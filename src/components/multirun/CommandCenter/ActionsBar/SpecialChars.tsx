@@ -2,7 +2,7 @@ import { HoverCard, ThemeIcon } from "@mantine/core";
 import { IconWand } from "@tabler/icons-react";
 import { memo } from "react";
 
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle } from "@/common/styles.ts";
 
 import SpecialCharsTable from "./SpecialCharsTable.tsx";
 

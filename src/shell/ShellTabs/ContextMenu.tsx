@@ -7,7 +7,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 
-import { menuIconStyle } from "@/common/actionStyles.ts";
+import { menuIconStyle } from "@/common/styles.ts";
 
 interface ShellTabContextMenuProps {
   isOpen: boolean;

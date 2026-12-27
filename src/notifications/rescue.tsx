@@ -1,8 +1,8 @@
 import type { NotificationData } from "@mantine/notifications";
 import { IconCheck } from "@tabler/icons-react";
-import { rem } from "@mantine/core";
 
 import i18next from "@/i18n/loaders/main.ts";
+import { notificationIconStyle } from "@/common/styles.ts";
 
 export const LoadingNotification: NotificationData = {
   color: "blue",
@@ -17,7 +17,7 @@ export const SuccessNotification: NotificationData = {
   color: "teal",
   title: i18next.t("rescue.notificationSuccessTitle"),
   message: i18next.t("rescue.notificationSuccessMessage"),
-  icon: <IconCheck style={{ width: rem(18), height: rem(18) }} />,
+  icon: <IconCheck style={notificationIconStyle} />,
   loading: false,
   autoClose: 4_000,
 };

@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 
 import type { AppDispatch, RootState } from "@/store.ts";
-import { actionIconStyle, menuIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle, menuIconStyle } from "@/common/styles.ts";
 import {
   saveSettings,
   setCurrentWorkspaceByID,

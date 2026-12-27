@@ -2,7 +2,7 @@ import { ActionIcon, Box, MantineColor, Text, Tooltip } from "@mantine/core";
 import { memo, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle } from "@/common/styles.ts";
 
 interface SwitchButtonProps {
   isEnabled: boolean;

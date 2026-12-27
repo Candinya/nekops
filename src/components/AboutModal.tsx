@@ -18,7 +18,7 @@ import { IconCode, IconHeartFilled, IconNotebook } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { openUrl } from "@tauri-apps/plugin-opener";
 
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle } from "@/common/styles.ts";
 
 interface AboutModalProps {
   isOpen: boolean;

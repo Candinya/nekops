@@ -1,8 +1,12 @@
 import type { Snippet } from "@/types/snippet.ts";
 import { Draggable } from "@hello-pangea/dnd";
-import { ActionIcon, Flex, Group, rem, Table, Tooltip } from "@mantine/core";
+import { ActionIcon, Flex, Group, Table, Tooltip } from "@mantine/core";
 import { IconGripVertical, IconPencil } from "@tabler/icons-react";
-import { actionIconStyle, actionRowStyle } from "@/common/actionStyles.ts";
+import {
+  actionIconStyle,
+  actionRowStyle,
+  notificationIconStyle,
+} from "@/common/styles.ts";
 import CopyButton from "@/components/CopyButton.tsx";
 import DeleteItemButton from "@/components/DeleteItemButton.tsx";
 import { useTranslation } from "react-i18next";
@@ -32,10 +36,7 @@ const SnippetTableRow = ({
               }}
               {...provided.dragHandleProps}
             >
-              <IconGripVertical
-                style={{ width: rem(18), height: rem(18) }}
-                stroke={1.5}
-              />
+              <IconGripVertical style={notificationIconStyle} stroke={1.5} />
             </Flex>
           </Table.Td>
           <Table.Td>{snippet.name}</Table.Td>

@@ -9,7 +9,7 @@ import {
 import { useTranslation } from "react-i18next";
 
 import type { Server } from "@/types/server.ts";
-import { menuIconStyle } from "@/common/actionStyles.ts";
+import { menuIconStyle } from "@/common/styles.ts";
 import type { ShellClientType } from "@/types/shell.ts";
 
 interface SSHContextMenuProps {

@@ -5,7 +5,6 @@ import {
   Flex,
   Grid,
   Group,
-  rem,
   TextInput,
   Tooltip,
 } from "@mantine/core";
@@ -15,7 +14,7 @@ import { Draggable } from "@hello-pangea/dnd";
 
 import type { WorkSpace } from "@/types/settings.ts";
 import DeleteItemButton from "@/components/DeleteItemButton.tsx";
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle, notificationIconStyle } from "@/common/styles.ts";
 import { SettingsFormProps } from "@/components/settings/types.ts";
 
 interface WorkspaceItemProps extends SettingsFormProps {
@@ -47,10 +46,7 @@ const WorkspaceItem = ({
               // mx="xs"
               {...provided.dragHandleProps}
             >
-              <IconGripVertical
-                style={{ width: rem(18), height: rem(18) }}
-                stroke={1.5}
-              />
+              <IconGripVertical style={notificationIconStyle} stroke={1.5} />
             </Flex>
             <Accordion.Control>{w.name}</Accordion.Control>
             <DeleteItemButton

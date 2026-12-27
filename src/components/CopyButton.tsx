@@ -4,7 +4,7 @@ import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { notifications } from "@mantine/notifications";
 import { useTranslation } from "react-i18next";
 import { IconClipboardCheck, IconClipboardCopy } from "@tabler/icons-react";
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle } from "@/common/styles.ts";
 
 interface CopyButtonProps {
   value: string;

@@ -15,7 +15,7 @@ import { startSSHSession } from "@/components/shell/startSSHSession.ts";
 import { copySSHCommand } from "@/components/shell/copySSHCommand.ts";
 import { searchServers } from "@/search/servers.ts";
 import type { Server } from "@/types/server.ts";
-import { actionIconStyle } from "@/common/actionStyles.ts";
+import { actionIconStyle } from "@/common/styles.ts";
 import { IconRocket } from "@tabler/icons-react";
 import SSHTempLaunchModal from "@/components/shell/SSHTempLaunchModal.tsx";
 import type { ShellClientType } from "@/types/shell.ts";

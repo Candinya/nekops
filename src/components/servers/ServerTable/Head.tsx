@@ -1,7 +1,7 @@
 import { rem, Table } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 
-import { actionRowStyle } from "@/common/actionStyles.ts";
+import { actionRowStyle } from "@/common/styles.ts";
 
 const ServerTableHead = () => {
   const { t } = useTranslation("main", { keyPrefix: "library" });
